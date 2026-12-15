@@ -1,0 +1,604 @@
+.pipe-game .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pipe-game {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.pipe-game__top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pipe-game__wallet {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #fff8e7 0%, #f0e0b8 100%);
+  border: 2px solid #c9a227;
+  border-radius: 999px;
+  font-weight: bold;
+  color: #6b4e0a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.pipe-game__wallet-icon {
+  font-size: 18px;
+  color: #c9a227;
+  line-height: 1;
+}
+
+.pipe-game__wallet-count {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+  text-align: right;
+}
+
+.pipe-game__reward-toast {
+  margin: 0;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  color: #1e6b3a;
+  background: rgba(46, 204, 113, 0.15);
+  border: 1px solid rgba(39, 174, 96, 0.45);
+  border-radius: 10px;
+  animation: reward-pop 0.35s ease;
+}
+
+@keyframes reward-pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pipe-game__shop {
+  background: linear-gradient(180deg, #eef5ff 0%, #dde8f7 100%);
+  border: 2px solid #8aa9c9;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.pipe-game__shop-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4a5f75;
+  margin-bottom: 10px;
+}
+
+.pipe-game__shop-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.shop-buy-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 88px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid #6a8ab0;
+  background: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.shop-buy-btn:hover:not(:disabled) {
+  background: #f7fbff;
+  border-color: #4a6fa5;
+}
+
+.shop-buy-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shop-buy-btn__name {
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
+}
+
+.shop-buy-btn__price {
+  font-size: 12px;
+  color: #8a6910;
+  font-weight: bold;
+}
+
+.pipe-game__level-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 4px;
+}
+
+.pipe-game__level-num {
+  font-size: 15px;
+  font-weight: bold;
+  color: #2c3e50;
+  letter-spacing: 0.04em;
+}
+
+.pipe-game__phase {
+  font-size: 12px;
+  color: #666;
+  background: #ececec;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pipe-game__intro {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #444;
+  text-align: center;
+}
+
+.pipe-game__shelf {
+  background: linear-gradient(180deg, #e8ddd4 0%, #d4c4b5 100%);
+  border: 2px solid #b9a898;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.pipe-game__shelf-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b5d52;
+  margin-bottom: 10px;
+}
+
+.pipe-game__shelf-items {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.shelf-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 92px;
+  padding: 10px 12px;
+  border: 2px solid #9a8b7d;
+  border-radius: 8px;
+  background: #fdfaf6;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.shelf-btn:hover:not(:disabled) {
+  border-color: #6a5a4a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.shelf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shelf-btn--active {
+  border-color: #4a6fa5;
+  box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.35);
+}
+
+.shelf-btn__preview {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shelf-btn__preview .pipe-svg {
+  width: 44px;
+  height: 44px;
+}
+
+.shelf-btn__text {
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
+}
+
+.shelf-btn__count {
+  font-size: 12px;
+  color: #555;
+  background: #eee;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.pipe-game__board-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+  background: repeating-linear-gradient(
+      90deg,
+      #e8e4de,
+      #e8e4de 12px,
+      #e2ddd6 12px,
+      #e2ddd6 24px
+    ),
+    repeating-linear-gradient(
+      #e8e4de,
+      #e8e4de 12px,
+      #e2ddd6 12px,
+      #e2ddd6 24px
+    );
+  border-radius: 12px;
+  border: 2px solid #c8c2ba;
+}
+
+.pipe-grid {
+  display: grid;
+  gap: 3px;
+  padding: 4px;
+}
+
+.pipe-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #faf8f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pipe-cell--tap,
+.pipe-cell--aquarium {
+  border-color: #a8c0d8;
+  background: linear-gradient(180deg, #f5f9fc 0%, #e8eef5 100%);
+}
+
+.pipe-cell--build {
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.pipe-cell--build:hover {
+  background: #fff;
+  border-color: #9ab;
+}
+
+.pipe-cell--filled {
+  background: #eef3f8;
+}
+
+.pipe-cell--path {
+  box-shadow: inset 0 0 0 2px rgba(74, 144, 226, 0.45);
+}
+
+.pipe-cell--rock {
+  cursor: default;
+  background: radial-gradient(circle at 35% 30%, #b5b5b5, #6f6f6f 48%, #4a4a4a);
+  border-color: #555;
+  box-shadow: inset 2px 2px 6px rgba(255, 255, 255, 0.2);
+}
+
+.rock-obstacle {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rock-obstacle__body {
+  width: 70%;
+  height: 60%;
+  border-radius: 40% 45% 38% 42%;
+  background: linear-gradient(160deg, #acacac, #5e5e5e 55%, #3d3d3d);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pipe-cell--has-propeller {
+  position: relative;
+  overflow: visible;
+  z-index: 2;
+}
+
+.pipe-cell--prop-blocked {
+  filter: brightness(0.96);
+}
+
+/** Propellers šūnā; stari 2 bloku garumā — izplešas pāri kaimiņu šūnām. */
+.propeller-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.propeller-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.propeller-svg__hub {
+  fill: #5c6670;
+  stroke: #3d454d;
+  stroke-width: 1;
+}
+
+.propeller-svg__spin {
+  transform-origin: 50px 50px;
+  animation: propeller-spin 2.75s linear infinite;
+}
+
+.propeller-svg__ray {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.propeller-overlay--closed .propeller-svg__ray {
+  stroke: #e74c3c;
+}
+
+.propeller-overlay--open .propeller-svg__ray {
+  stroke: #2ecc71;
+}
+
+.propeller-overlay--closed {
+  opacity: 0.98;
+}
+
+.propeller-overlay--closed .propeller-svg {
+  filter: drop-shadow(0 0 6px rgba(192, 57, 43, 0.45));
+}
+
+.propeller-overlay--open .propeller-svg {
+  filter: drop-shadow(0 0 5px rgba(39, 174, 96, 0.4));
+}
+
+.propeller-overlay__hint {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: rgba(30, 30, 30, 0.65);
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes propeller-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pipe-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pipe-svg__stroke {
+  stroke: #4a6fa5;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.pipe-svg--lit .pipe-svg__stroke {
+  stroke: #3d7fcf;
+}
+
+.pipe-svg--flowing.pipe-svg--lit .pipe-svg__stroke {
+  stroke: #6bb3ff;
+  filter: drop-shadow(0 0 4px rgba(50, 150, 255, 0.7));
+}
+
+.faucet-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.faucet-svg__body {
+  fill: #b8c5d8;
+  stroke: #7a8aa8;
+  stroke-width: 1;
+}
+
+.faucet-svg__spout {
+  fill: #a8b6cc;
+  stroke: #7a8aa8;
+  stroke-width: 1;
+}
+
+.faucet-svg__knob {
+  fill: #d4dce8;
+  stroke: #7a8aa8;
+  stroke-width: 1;
+}
+
+.faucet-svg__drops {
+  stroke: #7ec8ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.faucet-svg--flowing .faucet-svg__drops {
+  animation: faucet-drip 0.6s ease-in-out infinite;
+}
+
+@keyframes faucet-drip {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.aquarium-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.aquarium-svg__glass {
+  fill: rgba(220, 235, 255, 0.35);
+  stroke: #8aa4c0;
+  stroke-width: 2;
+}
+
+.aquarium-svg__water {
+  fill: rgba(80, 160, 230, 0.55);
+  transform-origin: bottom center;
+  transform: scaleY(0.35);
+  transition: transform 1.2s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.aquarium-svg__water--fill {
+  transform: scaleY(1);
+}
+
+.aquarium-svg__rim {
+  stroke: #9aaaba;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.aquarium-svg__label {
+  fill: #536075;
+  font-size: 9px;
+  font-family: 'Courier New', monospace;
+}
+
+.pipe-game__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pipe-game__btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 2px solid #888;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+}
+
+.pipe-game__btn:hover {
+  background: #f3f3f3;
+}
+
+.pipe-game__btn--primary {
+  border-color: #4a6fa5;
+  background: #4a6fa5;
+  color: #fff;
+}
+
+.pipe-game__btn--primary:hover {
+  background: #3d5d8c;
+  border-color: #3d5d8c;
+}
+
+.pipe-game__msg {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.pipe-game__msg--error {
+  color: #c0392b;
+}
+
+.pipe-game__msg--ok {
+  color: #1e8449;
+  font-weight: bold;
+}
+
+.pipe-game__msg--hint {
+  color: #666;
+}
+
+.pipe-game__level-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.pipe-game__legend {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #888;
+  text-align: center;
+}
